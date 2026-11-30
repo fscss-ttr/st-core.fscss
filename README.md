@@ -1011,6 +1011,14 @@ Official samples: **[integration/](./integration/)** · **[templates/](./templat
 
 ---
 
+## Repo overview
+
+![Repo overview](./docs/charts/repo-overview.svg)
+![Languages](./docs/charts/languages.svg)
+
+
+---
+
 [Add your idea](https://github.com/fscss-ttr/st-core.fscss/blob/main/CONTRIBUTING.md)
 
 > MIT License · Built with [FSCSS](https://fscss.devtem.org) · [fscss-ttr](https://github.com/fscss-ttr)
