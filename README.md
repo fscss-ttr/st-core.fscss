@@ -1005,7 +1005,9 @@ Official samples: **[integration/](./integration/)** · **[templates/](./templat
 | `templates/…` | Other demos | See repo `templates/` |
 
 - For quick demo in the [FSCSS BROWSER IDE](https://fscss.devtem.org/ide) run `xfcmd st-core-chart` in the terminal. 
-- For st-core snippets in the [FSCSS BROWSER IDE](https://fscss.devtem.org/ide) run `libon st-core` in the terminal. 
+- For st-core snippets in the [FSCSS BROWSER IDE](https://fscss.devtem.org/ide) run `libon st-core` in the terminal.
+- For standalone [xfcmd cli](https://github.com/fscss-ttr/xfcmd) use: `xfcmd run st-core-chart`, enabling use: `xfcmd libon st-core`  
+
 
 **Add your stack:** [integration/README.md](integration/README.md)
 
