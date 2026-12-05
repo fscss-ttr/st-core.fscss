@@ -8,6 +8,6 @@
     "prebuild": "npm run build:st-core"
   },
   "devDependencies": {
-    "fscss": "^1.2.3"
+    "fscss": "^1.2.6"
   }
 }
