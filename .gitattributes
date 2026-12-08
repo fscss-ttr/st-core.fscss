@@ -1,1 +1,3 @@
 *.fscss linguist-language=css
+*.xfscss linguist-language=css
+*.xfcmd linguist-language=s
