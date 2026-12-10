@@ -1,12 +1,3 @@
-<meta
-  name="description"
-  content="Lightweight data visualizations with st-core.fscss — pure CSS area, line, and spider/radar charts. No SVG, no canvas."
-/>
-<meta
-  name="keywords"
-  content="st-core v2, st-core.fscss, CSS charts, pure CSS charts, spider chart, radar chart, FSCSS, data visualization"
-/>
-
 # st-core.fscss
 
 > Pure CSS statistical dashboard components for the FSCSS ecosystem.
@@ -14,8 +5,14 @@
 >
 > **Area · Line · Spider / Radar**
 
-**MIT Licensed** · [github.com/fscss-ttr/st-core.fscss](https://github.com/fscss-ttr/st-core.fscss)  
-Requires FSCSS **v1.2.3+**
+<p align="left">
+  <img src="https://img.shields.io/badge/version-v2-2196F3?style=for-the-badge" alt="Version 2">
+  <img src="https://img.shields.io/badge/FSCSS-%3E%3D1.2.3-333333?style=for-the-badge" alt="FSCSS >=1.2.3">
+  <img src="https://img.shields.io/badge/license-MIT-50CDAA?style=for-the-badge" alt="MIT License">
+  <img src="https://img.shields.io/badge/output-Pure%20CSS-8957E5?style=for-the-badge" alt="Pure CSS">
+</p>
+
+---
 
 **[SOURCE CODE EXPLANATION](https://github.com/fscss-ttr/st-core.fscss/blob/main/EXPLAINED.md)** · **[TEMPLATES](https://github.com/fscss-ttr/st-core.fscss/blob/main/templates/)**
 
