@@ -7,7 +7,7 @@
 
 <p align="left">
   <img src="https://img.shields.io/badge/version-v2-2196F3?style=for-the-badge" alt="Version 2">
-  <img src="https://img.shields.io/badge/FSCSS-%3E%3D1.2.3-333333?style=for-the-badge" alt="FSCSS >=1.2.3">
+  <img src="https://img.shields.io/badge/FSCSS-%3E%3D1.2.3-333333?style=for-the-badge" alt="FSCSS ^1.2.3">
   <img src="https://img.shields.io/badge/license-MIT-50CDAA?style=for-the-badge" alt="MIT License">
   <img src="https://img.shields.io/badge/output-Pure%20CSS-8957E5?style=for-the-badge" alt="Pure CSS">
 </p>
