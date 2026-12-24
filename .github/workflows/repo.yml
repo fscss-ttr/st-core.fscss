@@ -8,19 +8,17 @@ on:
 permissions:
   contents: write
 
+# Prevent concurrent chart runs from racing to push.
 concurrency:
-  group: repo-stats-charts-main
+  group: repo-stats-charts
   cancel-in-progress: false
 
 jobs:
   charts:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 0
 
       - name: Check secret
@@ -33,8 +31,7 @@ jobs:
           fi
           echo "Secret OK (length ${#KEY})"
 
-      - name: Generate repo stats charts
-        uses: fscss-ttr/provchart-repo-stats@v1.3
+      - uses: fscss-ttr/provchart-repo-stats@v1.3
         with:
           api-key: ${{ secrets.PROVCHART_API_KEY }}
           overview-type: "bar"
@@ -42,25 +39,14 @@ jobs:
         env:
           PROVCHART_API_KEY: ${{ secrets.PROVCHART_API_KEY }}
           INPUT_LANGUAGES_TYPE: "radar"
-          INPUT_OVERVIEW_TYPE: "bar"
+          INPUT_OVERVIEW_TYPE: "area"
 
-      - name: Synchronize with remote main
-        shell: bash
+      - name: Sync with remote
         run: |
-          git add -- docs/charts/*.svg
-
-          if git diff --cached --quiet; then
-            echo "No chart changes detected."
-            exit 0
-          fi
-
-          git stash push -m "repo-stats-generated" -- docs/charts/
           git fetch origin main
-          git reset --hard origin/main
-          git stash pop
+          git rebase origin/main
 
-      - name: Commit generated charts
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: update repo stats charts"
           file_pattern: "docs/charts/*.svg"
