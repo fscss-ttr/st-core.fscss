@@ -1,4 +1,4 @@
-name: Test ProvChart Action
+name: ProvChart Action
 
 on:
   workflow_dispatch:
@@ -6,11 +6,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: provchart-charts-main
+  cancel-in-progress: false
+
 jobs:
   charts:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Check secret is non-empty
         env:
@@ -31,6 +40,21 @@ jobs:
           PROVCHART_API_KEY: ${{ secrets.PROVCHART_API_KEY }}
           INPUT_CONFIG: .provchart/charts.json
           INPUT_OUTPUT_DIR: docs/charts
+
+      - name: Synchronize generated charts with main
+        shell: bash
+        run: |
+          git add -- docs/charts/*.svg
+
+          if git diff --cached --quiet; then
+            echo "No chart changes to commit."
+            exit 0
+          fi
+
+          git stash push -m "provchart-generated" -- docs/charts/
+          git fetch origin main
+          git reset --hard origin/main
+          git stash pop
 
       - name: Commit generated charts
         uses: stefanzweifel/git-auto-commit-action@v5
