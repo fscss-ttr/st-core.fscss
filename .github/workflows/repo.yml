@@ -41,10 +41,14 @@ jobs:
           INPUT_LANGUAGES_TYPE: "radar"
           INPUT_OVERVIEW_TYPE: "area"
 
+      
       - name: Sync with remote
         run: |
+          git stash push -m "Generated chart changes"
           git fetch origin main
           git rebase origin/main
+          git stash pop
+
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
